@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LiveChat ✦</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     JOIN SCREEN
+══════════════════════════════════ -->
+<div id="join-screen" class="join-screen">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="join-card">
+    <div class="join-logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">LiveChat</span>
+    </div>
+    <h1 class="join-heading">Start chatting,<br/>instantly.</h1>
+    <p class="join-sub">No account needed. Pick a name and jump in.</p>
+
+    <!-- Avatar colour picker -->
+    <div class="avatar-row">
+      <span class="avatar-label">Pick your colour:</span>
+      <div class="avatar-colors" id="avatar-colors">
+        <button class="av-color selected" data-color="#6c63ff" style="background:#6c63ff"></button>
+        <button class="av-color" data-color="#ff6584" style="background:#ff6584"></button>
+        <button class="av-color" data-color="#43d9ad" style="background:#43d9ad"></button>
+        <button class="av-color" data-color="#ffd166" style="background:#ffd166"></button>
+        <button class="av-color" data-color="#ef476f" style="background:#ef476f"></button>
+        <button class="av-color" data-color="#06d6a0" style="background:#06d6a0"></button>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="username-input" class="username-input"
+             placeholder="Your display name…" maxlength="24" autocomplete="off"/>
+      <button id="join-btn" class="join-btn">Enter Chat <span class="btn-arrow">→</span></button>
+    </div>
+    <p id="join-error" class="join-error" aria-live="polite"></p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     CHAT SCREEN
+══════════════════════════════════ -->
+<div id="chat-screen" class="chat-screen hidden">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <span class="logo-icon small">◈</span>
+        <span class="logo-text">LiveChat</span>
+      </div>
+      <!-- Dark mode toggle -->
+      <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode">🌙</button>
+    </div>
+
+    <!-- Online users panel -->
+    <div class="online-section">
+      <div class="section-label">
+        <span class="pulse-dot"></span>
+        Online — <span id="online-count">0</span>
+      </div>
+      <div class="online-list" id="online-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- My profile footer -->
+    <div class="sidebar-footer">
+      <div class="my-avatar" id="my-avatar">?</div>
+      <div class="my-info">
+        <span class="my-name" id="my-name-display">—</span>
+        <span class="my-status">● Active now</span>
+      </div>
+      <button class="leave-btn" id="leave-btn" title="Leave">✕</button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="chat-main">
+
+    <!-- Header -->
+    <header class="chat-header">
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+      <div class="header-room-avatar">🌐</div>
+      <div class="header-info">
+        <div class="header-title">Global Room</div>
+        <div class="header-sub" id="header-sub">0 online</div>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle header-theme" id="theme-toggle-header" title="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Typing indicator bar -->
+    <div class="typing-bar" id="typing-bar"></div>
+
+    <!-- Messages -->
+    <section class="messages-container" id="messages-container">
+      <div class="day-divider"><span>Today</span></div>
+    </section>
+
+    <!-- Input bar -->
+    <footer class="input-bar">
+      <!-- Emoji button -->
+      <button class="emoji-btn" id="emoji-btn" title="Emoji">😊</button>
+
+      <!-- Emoji picker panel -->
+      <div class="emoji-picker" id="emoji-picker">
+        <div class="emoji-tabs">
+          <button class="etab active" data-cat="smileys">😊</button>
+          <button class="etab" data-cat="hands">👋</button>
+          <button class="etab" data-cat="hearts">❤️</button>
+          <button class="etab" data-cat="nature">🌸</button>
+          <button class="etab" data-cat="food">🍕</button>
+          <button class="etab" data-cat="symbols">✨</button>
+        </div>
+        <div class="emoji-grid" id="emoji-grid"></div>
+      </div>
+
+      <!-- Message input -->
+      <div class="input-wrap">
+        <input type="text" id="message-input" class="message-input"
+               placeholder="Type a message…" maxlength="500" autocomplete="off"/>
+      </div>
+
+      <!-- Voice record button -->
+      <button class="voice-btn" id="voice-btn" title="Hold to record voice message">🎙️</button>
+
+      <!-- Send button -->
+      <button id="send-btn" class="send-btn" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Voice recording overlay -->
+<div class="voice-overlay hidden" id="voice-overlay">
+  <div class="voice-overlay-inner">
+    <div class="voice-wave">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="voice-label">Recording… <span id="voice-timer">0s</span></p>
+    <p class="voice-hint">Release to send · Swipe up to cancel</p>
+  </div>
+</div>
+
+</body>
+</html>
